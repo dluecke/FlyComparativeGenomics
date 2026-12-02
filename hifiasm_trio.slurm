@@ -13,7 +13,7 @@
 # USAGE: sbatch hifiasm_dualscaf.slurm OUTNAME "HIFI_READS*.fq.gz" "MAT_READS*.fq.gz" "PAT_READS*.fq.gz"
 #   quote globs for reads
 
-# location of yak install
+# location of yak install (executable is $SOFTWARE/yak/yak)
 SOFTWARE="/project/vpgru/software"
 
 date
@@ -26,11 +26,11 @@ PAT_READS=$4
 
 # kmer counting for parental reads
 echo "Counting kmers for maternal reads"
-echo "CMD: $SOFTWARE/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)"
-$SOFTWARE/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)
+echo "CMD: $SOFTWARE/yak/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)"
+$SOFTWARE/yak/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)
 echo "Counting kmers for paternal reads"
-echo "CMD: $SOFTWARE/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)"
-$SOFTWARE/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)
+echo "CMD: $SOFTWARE/yak/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)"
+$SOFTWARE/yak/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)
 
 echo -e "Starting HiFiASM.\nCMD: hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -2 $OUTNAME.pat.yak $HIFI_READS\n"
 hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -2 $OUTNAME.pat.yak $HIFI_READS
