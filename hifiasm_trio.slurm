@@ -36,11 +36,17 @@ echo -e "Starting HiFiASM.\nCMD: hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -
 hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -2 $OUTNAME.pat.yak $HIFI_READS
 date
 
-# # convert to fasta contigs https://hifiasm.readthedocs.io/en/latest/faq.html#how-do-i-get-contigs-in-fasta
-# echo "HiFiASM finished. Converting GFA output to fasta."
-# awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.p_ctg.gfa > $OUTNAME.bp.p_ctg.fa
-# awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.hap1.p_ctg.gfa > $OUTNAME.bp.hap1.p_ctg.fa
-# awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.hap2.p_ctg.gfa > $OUTNAME.bp.hap2.p_ctg.fa
+# convert to fasta contigs https://hifiasm.readthedocs.io/en/latest/faq.html#how-do-i-get-contigs-in-fasta
+echo "HiFiASM finished. Converting GFA output to fasta."
+
+for g in *p_ctg.gfa; do
+    if [ -f "$g" ]; then
+        echo "CMD: awk '/^S/{print \">\"\$2;print \$3}' $g > ${g%.gfa}.fa"
+        awk '/^S/{print ">"$2;print $3}' $g > ${g%.gfa}.fa
+    else
+        echo "File $g does not exist."
+    fi
+done
 
 echo "Finished"
 date
