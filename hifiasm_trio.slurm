@@ -26,11 +26,11 @@ PAT_READS=$4
 
 # kmer counting for parental reads
 echo "Counting kmers for maternal reads"
-echo "CMD: yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)"
-yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)
+echo "CMD: $SOFTWARE/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)"
+$SOFTWARE/yak count -t48 -o $OUTNAME.mat.yak <(cat $MAT_READS)
 echo "Counting kmers for paternal reads"
-echo "CMD: yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)"
-yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)
+echo "CMD: $SOFTWARE/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)"
+$SOFTWARE/yak count -t48 -o $OUTNAME.pat.yak <(cat $PAT_READS)
 
 echo -e "Starting HiFiASM.\nCMD: hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -2 $OUTNAME.pat.yak $HIFI_READS\n"
 hifiasm -o $OUTNAME -t 48 -1 $OUTNAME.mat.yak -2 $OUTNAME.pat.yak $HIFI_READS
