@@ -8,6 +8,10 @@
 #SBATCH -t 24:00:00
 #SBATCH -N 1
 
+# Usage: sbatch VPGRU-JuicerPost_TEMPLATE.slurm <ID STRING> <CONTIG FASTA> <LIFTOVER AGP> <REVIEW AGP>
+# Requires yahs branch from here: https://github.com/zengxiaofei/yahs.git (details on why in VPGRU-YaHS_TEMPLATE.slurm),
+#  installed as /project/vpgru/software/yahs-juicer
+
 date
 
 module load apptainer
@@ -18,24 +22,17 @@ JBAT_OUT=$1
 # input files
 # contig assembly
 CTG_ASM=$2 # need a .fasta.fai for this as well
-# HiC to assembly BAM
-ALN_BAM=$3
-# AGP (*_scaffolds_final.agp)
-AGP=$4
-# .assembly file post JBAT (*.JBAT.review.assembly)
-REVIEW=$5
+# Liftover AGP (*_scaffolds_final.agp) from initial Juicer step (eg in Yahs job)
+LIFTOVER_AGP=$3
+# review.assembly file output from JBAT (*.JBAT.review.assembly)
+REVIEW=$4
 
 # need branched version of yahs for juicer pre and post tools to avoid mistakes in coordinate scaling with JBAT review
-# see YaHS slurm template for more details
-echo -e "command:\n /project/vpgru/software/yahs-juicer/juicer pre -a -o $JBAT_OUT $ALN_BAM $AGP $CTG_ASM.fai >$JBAT_OUT.log 2>&1"
-/project/vpgru/software/yahs-juicer/juicer pre -a -o $JBAT_OUT $ALN_BAM $AGP $CTG_ASM.fai >$JBAT_OUT.log 2>&1
 
-echo -e "command:\n /project/vpgru/software/yahs-juicer/juicer post -o $JBAT_OUT.review $REVIEW $JBAT_OUT.liftover.agp $CTG_ASM"
-/project/vpgru/software/yahs-juicer/juicer post -o $JBAT_OUT.review $REVIEW $JBAT_OUT.liftover.agp $CTG_ASM
+echo -e "CMD: /project/vpgru/software/yahs-juicer/juicer post -o $JBAT_OUT.review $REVIEW $LIFTOVER_AGP $CTG_ASM"
+/project/vpgru/software/yahs-juicer/juicer post -o $JBAT_OUT.review $REVIEW $LIFTOVER_AGP $CTG_ASM
 
-#singularity exec /project/vpgru/software/NextflowSingularityLibrary/dmolik-juicer-tools.img java -Xms16384m -Xmx32768m -jar /home/genomics/juicer_tools_1.22.01.jar pre $JBAT_OUT.txt $JBAT_OUT.hic.part <(cat $JBAT_OUT.log | grep PRE_C_SIZE | awk '{print $2" "$3}') && mv $JBAT_OUT.hic.part $JBAT_OUT.hic
-
-echo -e "command:\n singularity exec /project/vpgru/software/NextflowSingularityLibrary/dmolik-gfastats.img gfastats $JBAT_OUT.review.FINAL.fa > $JBAT_OUT.review.FINAL.fa.stats"
+echo -e "CMD: singularity exec /project/vpgru/software/NextflowSingularityLibrary/dmolik-gfastats.img gfastats $JBAT_OUT.review.FINAL.fa > $JBAT_OUT.review.FINAL.fa.stats"
 singularity exec /project/vpgru/software/NextflowSingularityLibrary/dmolik-gfastats.img gfastats $JBAT_OUT.review.FINAL.fa > $JBAT_OUT.review.FINAL.fa.stats
 
 date
