@@ -8,7 +8,7 @@
 #SBATCH -t 24:00:00
 #SBATCH -N 1
 
-# Usage: sbatch VPGRU-JuicerPost_TEMPLATE.slurm <ID STRING> <CONTIG FASTA> <LIFTOVER AGP> <REVIEW AGP>
+# Usage: sbatch VPGRU-JuicerPost_TEMPLATE.slurm <ID STRING> <CONTIG FASTA> <LIFTOVER AGP> <REVIEW FILE>
 # Requires yahs branch from here: https://github.com/zengxiaofei/yahs.git (details on why in VPGRU-YaHS_TEMPLATE.slurm),
 #  installed as /project/vpgru/software/yahs-juicer
 
