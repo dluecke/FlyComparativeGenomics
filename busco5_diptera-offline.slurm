@@ -21,4 +21,4 @@ busco -m genome -c 48 \
     -o ${assembly%.*}_diptera \
     -l /project/vpgru/databases/busco/busco_downloads/lineages/diptera_odb10 \
     --offline \
-    --download-path /project/vpgru/databases/busco/busco_downloads
+    --download_path /project/vpgru/databases/busco/busco_downloads
