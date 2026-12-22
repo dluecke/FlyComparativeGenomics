@@ -21,7 +21,7 @@ HIC_R1=$3
 HIC_R2=$4
 
 # dual-scaf option tries to scaffold haps against eachother
-echo -e "Starting HiFiASM.\nCMD: hifiasm --dual-scaf -o $OUTNAME -t 48 --h1 $HIC_R1 --h2 $HIC_R2 $HIFI\n"
+echo -e "Starting HiFiASM.\nCMD: hifiasm -o $OUTNAME -t 48 --h1 $HIC_R1 --h2 $HIC_R2 $HIFI\n"
 hifiasm -o $OUTNAME -t 48 --h1 $HIC_R1 --h2 $HIC_R2 $HIFI
 date
 
