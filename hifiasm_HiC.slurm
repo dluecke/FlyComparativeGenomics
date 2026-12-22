@@ -27,9 +27,9 @@ date
 
 # convert to fasta contigs https://hifiasm.readthedocs.io/en/latest/faq.html#how-do-i-get-contigs-in-fasta
 echo "HiFiASM finished. Converting GFA output to fasta."
-awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.p_ctg.gfa > $OUTNAME.bp.p_ctg.fa
-awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.hap1.p_ctg.gfa > $OUTNAME.bp.hap1.p_ctg.fa
-awk '/^S/{print ">"$2;print $3}' $OUTNAME.bp.hap2.p_ctg.gfa > $OUTNAME.bp.hap2.p_ctg.fa
+awk '/^S/{print ">"$2;print $3}' $OUTNAME.hic.p_ctg.gfa > $OUTNAME.hic.p_ctg.fa
+awk '/^S/{print ">"$2;print $3}' $OUTNAME.hic.hap1.p_ctg.gfa > $OUTNAME.hic.hap1.p_ctg.fa
+awk '/^S/{print ">"$2;print $3}' $OUTNAME.hic.hap2.p_ctg.gfa > $OUTNAME.hic.hap2.p_ctg.fa
 
 echo "Finished"
 date
