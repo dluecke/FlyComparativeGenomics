@@ -18,7 +18,7 @@ usage() {
 }
 
 # call usage if no args or "-h"
-[ $# -lt 4 ] && usage
+[ $# -lt 3 ] && usage
 [[ "$*" == *"-h "* ]] && usage
 
 # positional variables
